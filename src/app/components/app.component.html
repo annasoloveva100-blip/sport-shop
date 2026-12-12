@@ -1,0 +1,16 @@
+<div class="site-topline">Спорт начинается с правильного выбора · SPORT SHOP</div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/shop" aria-label="Sport Shop — главная">
+      <span class="brand-mark">S</span><span>SPORT<span style="color:var(--accent)">.</span>SHOP</span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a *ngIf="userService.isLoggedIn()" routerLink="/shop">Каталог</a>
+      <a *ngIf="userService.isLoggedIn()" class="nav-cart" routerLink="/cart">Корзина <span class="cart-count">{{productService.getCart().length}}</span></a>
+      <a *ngIf="!userService.isLoggedIn()" routerLink="/login">Войти</a>
+      <a *ngIf="!userService.isLoggedIn()" routerLink="/register">Создать аккаунт</a>
+      <button class="header-logout" *ngIf="userService.isLoggedIn()" (click)="logout()">Выйти</button>
+    </nav>
+  </div>
+</header>
+<main><router-outlet></router-outlet></main>

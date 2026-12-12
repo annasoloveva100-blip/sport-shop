@@ -1,0 +1,10 @@
+<div class="products">
+  <app-item
+    *ngFor="let product of products; let i = index"
+    [item]="product"
+    [mode]="mode"
+    (delete)="onDelete($event)"
+    (add)="onAdd($event)"
+  ></app-item>
+</div>
+<p class="empty-state" *ngIf="products.length === 0">Здесь пока нет товаров.</p>

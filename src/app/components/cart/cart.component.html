@@ -1,0 +1,4 @@
+<h2>Корзина</h2><section class="panel">
+<app-list [products]="cartProducts" mode="cart" (delete)="deleteProduct($event)"></app-list>
+<div class="total">Итого: {{total|number:'1.2-2'}} €</div>
+<p class="muted">Оформление заказа не предусмотрено.</p></section>

@@ -1,0 +1,19 @@
+<section class="form-card" *ngIf="mode==='register';else productForm"><h2>Регистрация</h2>
+<form #myForm="ngForm" (ngSubmit)="submitRegister()">
+<label>Имя</label><input name="name" [(ngModel)]="name" required minlength="2" #userName="ngModel">
+<div class="error" *ngIf="userName.invalid&&userName.touched">Введите имя (минимум 2 символа).</div>
+<label>Email</label><input name="email" type="email" [(ngModel)]="email" required email #userEmail="ngModel">
+<div class="error" *ngIf="userEmail.invalid&&userEmail.touched">Введите корректный email.</div>
+<label>Пароль</label><input name="password" type="password" [(ngModel)]="password" required minlength="4" #userPassword="ngModel">
+<div class="error" *ngIf="userPassword.invalid&&userPassword.touched">Минимум 4 символа.</div>
+<div class="status">{{myForm.untouched?'Untouched':'Touched'}} | {{myForm.pristine?'Pristine':'Dirty'}} | {{myForm.valid?'Valid':'Invalid'}}</div>
+<button type="submit" [disabled]="myForm.form.invalid">Зарегистрироваться</button><button type="button" (click)="myForm.resetForm()">Сбросить</button>
+</form></section>
+<ng-template #productForm><section class="form-card"><h2>Добавить товар в каталог</h2>
+<form #myForm="ngForm" (ngSubmit)="submitProduct()">
+<label>Название товара</label><input name="productName" [(ngModel)]="productName" required minlength="2">
+<label>Цена (€)</label><input name="price" type="number" [(ngModel)]="price" required min="1">
+<label>Категория</label><input name="category" [(ngModel)]="category" required>
+<div class="status">{{myForm.untouched?'Untouched':'Touched'}} | {{myForm.pristine?'Pristine':'Dirty'}} | {{myForm.valid?'Valid':'Invalid'}}</div>
+<button type="submit" [disabled]="myForm.form.invalid">Добавить товар</button><button type="button" (click)="myForm.resetForm()">Сбросить</button>
+</form></section></ng-template>

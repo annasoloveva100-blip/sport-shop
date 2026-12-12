@@ -1,0 +1,23 @@
+<section class="shop-hero">
+  <div class="hero-copy">
+    <div class="hero-kicker">Твоя энергия · твой стиль</div>
+    <h1>Двигайся.<br>Выбирай своё.</h1>
+    <p>Спортивная одежда и аксессуары для тренировок, прогулок и активной жизни.</p>
+    <a class="hero-button" href="#catalog">Перейти к каталогу <span aria-hidden="true">↘</span></a>
+  </div>
+</section>
+
+<section class="benefit-row" aria-label="Преимущества магазина">
+  <div class="benefit"><span class="benefit-icon">✦</span><div><strong>Для активной жизни</strong><span>Одежда и аксессуары на каждый день</span></div></div>
+  <div class="benefit"><span class="benefit-icon">✓</span><div><strong>Удобный выбор</strong><span>Каталог с понятными категориями</span></div></div>
+  <div class="benefit"><span class="benefit-icon">＋</span><div><strong>Всё в одном месте</strong><span>Добавляйте товары в корзину</span></div></div>
+</section>
+
+<p class="success" *ngIf="message" role="status">{{message}}</p>
+<section id="catalog" class="catalog-section">
+  <div class="catalog-head">
+    <div><div class="section-kicker">Подбери свой комплект</div><h2>Каталог товаров</h2><p>Выбирай то, что подходит именно твоему ритму.</p></div>
+    <span class="catalog-count" *ngIf="NewProduct.length">{{NewProduct.length}} товаров</span>
+  </div>
+  <app-list [products]="NewProduct" mode="shop" (add)="addToCart($event)"></app-list>
+</section>

@@ -1,0 +1,47 @@
+
+<article class="product-card">
+
+  <h3>{{ item.NameProduct }}</h3>
+
+  <div class="muted">
+    Категория: {{ item.Category }}
+  </div>
+
+  <div class="price">
+    {{ item.PriceProduct | number:'1.2-2' }} €
+  </div>
+
+  <ng-container *ngIf="mode === 'shop'; else cartMode">
+    <button (click)="addToCart()">
+      Добавить в корзину
+    </button>
+  </ng-container>
+
+  <ng-template #cartMode>
+
+    <label>Количество:</label>
+
+    <input
+      type="number"
+      min="1"
+      [(ngModel)]="item.CountProduct"
+      (ngModelChange)="quantityChanged($event)"
+    >
+
+    <p>
+      Сумма:
+      <strong>
+        {{ item.SummaProduct | number:'1.2-2' }} €
+      </strong>
+    </p>
+
+    <button (click)="remove()">
+      Удалить
+    </button>
+
+  </ng-template>
+
+  <!-- Проекция содержимого от родительского компонента -->
+  <ng-content></ng-content>
+
+</article>
